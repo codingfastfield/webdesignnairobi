@@ -3,6 +3,8 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { site, quoteLink } from '../data/site';
 import { clusters, bySlug, url } from '../data/pages';
+import { projects, reviews } from '../data/work';
+const hasWork = projects.length + reviews.length > 0;
 interface Props { title: string; description: string; path: string; jsonLd?: object }
 const { title, description, path, jsonLd } = Astro.props;
 const canonical = new URL(path, site.url).href;
@@ -43,7 +45,7 @@ const hubs = Object.values(clusters).map((c) => bySlug[c.hub]);
     <meta name="twitter:image" content={ogImage} />
     <meta name="geo.region" content="KE-30" />
     <meta name="geo.placename" content="Nairobi" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <div class="aurora" aria-hidden="true" transition:persist="aurora">
@@ -54,6 +56,7 @@ const hubs = Object.values(clusters).map((c) => bySlug[c.hub]);
       <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav" data-nav-toggle><span></span><span></span><span></span></button>
       <nav id="nav" aria-label="Main">
         {hubs.slice(0, 5).map((h) => <a href={url(h)}>{clusters[h.cluster].label}</a>)}
+        {hasWork && <a href="/work/">Our work</a>}
         <a class="btn sm" href={quoteLink('website design Nairobi')}>Get a quote</a>
       </nav>
     </header>

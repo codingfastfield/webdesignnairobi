@@ -1,0 +1,43 @@
+---
+// Builds /work/ and one page per case study. Builds nothing until there is real content.
+import Base from '../../layouts/Base.astro';
+import Work from '../../components/Work.astro';
+import { projects, reviews, isCaseStudy, type Project } from '../../data/work';
+import { quoteLink } from '../../data/site';
+import { schema } from '../../data/schema';
+
+export function getStaticPaths() {
+  if (!projects.length && !reviews.length) return [];
+  return [
+    { params: { slug: undefined }, props: {} },
+    ...projects.filter(isCaseStudy).map((project) => ({ params: { slug: project.slug }, props: { project } })),
+  ];
+}
+const { project } = Astro.props as { project?: Project };
+const path = project ? `/work/${project.slug}/` : '/work/';
+const title = project ? `${project.client} website case study | Web Design Nairobi` : 'Our work and client reviews | Web Design Nairobi';
+const description = project ? project.summary : 'Website projects, case studies and client reviews from Web Design Nairobi.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our work', path: '/work/' }, ...(project ? [{ name: project.client, path }] : [])];
+const jsonLd = schema({ path, title, description, crumbs, type: project ? 'WebPage' : 'CollectionPage' });
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <section class="hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {crumbs.map((x, i) => i < crumbs.length - 1 ? <><a href={x.path}>{x.name}</a><span>/</span></> : <span aria-current="page">{x.name}</span>)}
+    </nav>
+    <h1>{project ? `${project.client}: case study` : 'Our work'}</h1>
+    <p class="lead">{description}</p>
+  </div></section>
+  <div class="wrap body">
+    {project ? (
+      <>
+        {project.image && <img src={project.image} alt={`${project.client} website`} style="max-width:100%;height:auto" />}
+        <section><h2>The problem</h2><p>{project.problem}</p></section>
+        <section><h2>What we built</h2><p>{project.solution}</p></section>
+        {project.tech && <section><h2>Technologies used</h2><ul class="chips">{project.tech.map((t) => <li><span>{t}</span></li>)}</ul></section>}
+        <section><h2>The result</h2><p>{project.result}</p></section>
+        <p class="cta"><a class="btn" href={quoteLink(`a website like ${project.client}`)}>Get a fixed quote</a></p>
+      </>
+    ) : <Work />}
+  </div>
+</Base>

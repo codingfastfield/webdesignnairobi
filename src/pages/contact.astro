@@ -1,8 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, quoteLink } from '../data/site';
+import { schema } from '../data/schema';
+const title = 'Contact | Web Design Nairobi';
+const description = 'Get a fixed quote for your website in Nairobi or anywhere in Kenya.';
+const jsonLd = schema({ path: '/contact/', title, description, type: 'ContactPage', crumbs: [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }] });
 ---
-<Base title="Contact | Web Design Nairobi" description="Get a fixed quote for your website in Nairobi or anywhere in Kenya." path="/contact/">
+<Base title={title} description={description} path="/contact/" jsonLd={jsonLd}>
   <section class="hero"><div class="wrap">
     <h1>Get a fixed quote</h1>
     <p class="lead">Tell us about your business and what the website must do. We reply with a written quote.</p>

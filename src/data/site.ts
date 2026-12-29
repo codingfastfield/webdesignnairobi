@@ -2,9 +2,13 @@
 export const site = {
   name: 'Web Design Nairobi',
   url: 'https://webdesignnairobi.co.ke',
-  whatsapp: '254700009945',
-  phone: '+254700009945',
+  whatsapp: '254720202167',
+  phone: '+254720202167',
   email: 'info@webdesignnairobi.co.ke',
+  // Used in search structured data. Fill in only what is real; empty values are left out.
+  streetAddress: '', // e.g. building, floor and road
+  openingHours: [] as string[], // e.g. ['Mo-Fr 09:00-17:00']
+  sameAs: [] as string[], // full links to your Google Business Profile and social pages
   timeline: '2–4 weeks', // typical delivery for a business site, once content is ready
   // Prices are in KES and shown as "From KES X". Set a tier's `from` to null to show "Fixed quote" instead.
   tiers: [

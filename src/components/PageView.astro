@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import HeroMedia from './HeroMedia.astro';
 import Showcase from './Showcase.astro';
+import Work from './Work.astro';
 import { site, quoteLink, kes } from '../data/site';
 import { themes } from '../data/theme';
 import { clusters, bySlug, url, related, anchor, cap, children, type Page } from '../data/pages';
 import { build } from '../data/content';
+import { schema } from '../data/schema';
 import { blobMorph } from '../data/blob';
 interface Props { page: Page }
 const { page } = Astro.props;
@@ -21,20 +23,11 @@ const crumbs = [
   ...(page.home ? [] : page.hub ? [] : [{ name: cap(hub.kw), path: url(hub) }]),
   ...(page.home ? [] : [{ name: cap(page.kw), path }]),
 ];
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': ['ProfessionalService', 'LocalBusiness'], '@id': `${site.url}/#org`, name: site.name, alternateName: 'WebDesignNairobi', url: site.url,
-      logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 },
-      image: [`${site.url}/og-image.jpg`],
-      areaServed: [{ '@type': 'City', name: 'Nairobi' }, { '@type': 'Country', name: 'Kenya' }],
-      address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
-      priceRange: 'KES 9,999 - KES 79,999', ...(site.phone ? { telephone: site.phone } : {}), ...(site.email ? { email: site.email } : {}) },
-    { '@type': 'Service', name: cap(page.kw), serviceType: 'Website design and development', provider: { '@id': `${site.url}/#org` }, areaServed: 'Nairobi, Kenya' },
-    { '@type': 'FAQPage', mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-    { '@type': 'BreadcrumbList', itemListElement: crumbs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.path, site.url).href })) },
-  ],
-};
+const jsonLd = schema({
+  path, title: c.title, description: c.description, crumbs, faqs: c.faqs,
+  type: page.home || !page.hub ? 'WebPage' : 'CollectionPage',
+  withCatalog: page.home || page.slug === pricing.slug,
+});
 const orbMorph = blobMorph(60, 60, [[44, 50, 42, 52, 46, 40, 50, 44], [52, 42, 50, 44, 40, 52, 44, 50], [42, 48, 52, 42, 50, 44, 48, 52]]);
 const listCluster = !page.home && page.hub ? page.cluster : null;
 const homeClusters = page.home ? (Object.keys(clusters) as (keyof typeof clusters)[]) : [];
@@ -98,6 +91,8 @@ const ticker = ['Website design', 'Development', 'SEO', 'Ecommerce', 'M-Pesa', '
           <p class="cta"><a class="btn" href={url(bySlug['ecommerce-website-design-nairobi'])}>See ecommerce websites</a></p>
         </Showcase>
       )}
+
+      {page.home && <Work />}
 
       <section>
         <h2>Packages</h2>
