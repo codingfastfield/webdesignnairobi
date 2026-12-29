@@ -32,7 +32,7 @@ const jsonLd = schema({ path, title, description, crumbs, type: project ? 'WebPa
   <div class="wrap body">
     {project ? (
       <>
-        {project.image && <img src={project.image} alt={project.sample ? `Illustrative screen for ${project.client}` : `${project.client} screenshot`} style="max-width:100%;height:auto" />}
+        {project.image && <img src={project.image} alt={project.sample ? `Illustrative screen for ${project.client}` : `Illustration for ${project.client}`} style="max-width:100%;height:auto" />}
         {(project.role || project.duration) && <p class="muted">{project.industry}{project.duration && `. Duration: ${project.duration}`}{project.role && `. Role: ${project.role}`}</p>}
         {project.overview && <section><h2>Project overview</h2><p>{project.overview}</p></section>}
         <section><h2>The challenge</h2><p>{project.problem}</p>{project.challenges && <ul class="ticks">{project.challenges.map((x) => <li>{x}</li>)}</ul>}</section>

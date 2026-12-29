@@ -10,7 +10,7 @@ const sampleReviews = reviews.some((r) => r.sample);
     <div class="tiers">
       {projects.map((p) => (
         <div class="tier work-card">
-          {p.image && <img src={p.image} alt={p.sample ? `Illustrative screen for ${p.client}` : `${p.client} screenshot`} loading="lazy" decoding="async" />}
+          {p.image && <img src={p.image} alt={p.sample ? `Illustrative screen for ${p.client}` : `Illustration for ${p.client}`} loading="lazy" decoding="async" />}
           {p.sample && <p class="sample-tag">Sample project</p>}
           <h3>{p.client}</h3>
           <p class="muted">{p.industry}</p>
