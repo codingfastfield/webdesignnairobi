@@ -281,3 +281,6 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background
 .review { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
 .review blockquote { margin: 0; font-size: 1.1rem; }
 .review blockquote::before { content: "“"; font-size: 3rem; line-height: 1; color: var(--a); }
+
+.sample-tag { display: inline-block; align-self: flex-start; margin: 0 0 .6rem; padding: .2rem .7rem; border: 1px dashed currentColor; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+.work-card details { padding: .6rem .9rem; border-radius: .8rem; }

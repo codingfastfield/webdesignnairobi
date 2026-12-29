@@ -1,16 +1,23 @@
 ---
-import { projects, reviews, isCaseStudy } from '../data/work';
+import { projects, reviews, otherProjects, isCaseStudy } from '../data/work';
+const sampleProjects = projects.some((p) => p.sample);
+const sampleReviews = reviews.some((r) => r.sample);
 ---
 {projects.length > 0 && (
   <section class="wide">
-    <h2>Projects we have done</h2>
+    <h2>{sampleProjects ? 'Project examples' : 'Projects we have done'}</h2>
+    {sampleProjects && <p class="muted">Entries marked as samples illustrate the kind of work we can build. They are not confirmed client projects.</p>}
     <div class="tiers">
       {projects.map((p) => (
         <div class="tier work-card">
-          {p.image && <img src={p.image} alt={`${p.client} website`} loading="lazy" decoding="async" />}
+          {p.image && <img src={p.image} alt={p.sample ? `Illustrative screen for ${p.client}` : `${p.client} screenshot`} loading="lazy" decoding="async" />}
+          {p.sample && <p class="sample-tag">Sample project</p>}
           <h3>{p.client}</h3>
           <p class="muted">{p.industry}</p>
           <p>{p.summary}</p>
+          {p.features && <details><summary>Key features</summary><ul>{p.features.map((x) => <li>{x}</li>)}</ul></details>}
+          {p.role && <p class="muted">Role: {p.role}</p>}
+          {p.result && !p.result.startsWith('Sample result') && <p><b>Outcome:</b> {p.result}</p>}
           {p.tech && <ul class="chips">{p.tech.map((t) => <li><span>{t}</span></li>)}</ul>}
           {isCaseStudy(p) && <p><a href={`/work/${p.slug}/`}>Read the {p.client} case study</a></p>}
           {p.link && <p><a href={p.link} rel="noopener">Visit the website</a></p>}
@@ -21,14 +28,26 @@ import { projects, reviews, isCaseStudy } from '../data/work';
 )}
 {reviews.length > 0 && (
   <section class="wide">
-    <h2>What clients say</h2>
+    <h2>{sampleReviews ? 'Sample testimonials' : 'What clients say'}</h2>
+    {sampleReviews && <p class="muted">These are placeholders showing the layout. They are not endorsements from real clients.</p>}
     <div class="tiers">
       {reviews.map((r) => (
         <figure class="tier review">
+          {r.sample && <p class="sample-tag">Sample, not a real review</p>}
           <blockquote><p>{r.quote}</p></blockquote>
           <figcaption class="muted">{r.name}{r.business && `, ${r.business}`}{r.source && <> · <a href={r.source} rel="noopener">Original review</a></>}</figcaption>
         </figure>
       ))}
     </div>
+  </section>
+)}
+{otherProjects.length > 0 && (
+  <section class="wide">
+    <h2>Other project types</h2>
+    <ul class="plist">
+      {otherProjects.map((o) => (
+        <li><div><b>{o.name}</b><span>{o.focus}</span></div><em><small>{o.type}</small></em></li>
+      ))}
+    </ul>
   </section>
 )}
