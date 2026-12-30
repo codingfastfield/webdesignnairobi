@@ -11,6 +11,15 @@ import { schema } from '../data/schema';
 import { blobMorph } from '../data/blob';
 interface Props { page: Page }
 const { page } = Astro.props;
+// Same order as the "What you get" list in data/content.ts
+const featureIcons = [
+  '<rect x="13" y="5" width="22" height="38" rx="4"/><path d="M21 11h6M22 37h4"/>', // mobile first
+  '<rect x="7" y="8" width="34" height="13" rx="3"/><rect x="7" y="27" width="34" height="13" rx="3"/><path d="M13 14.5h.1M13 33.500h.1M20 14.5h14M20 33.500h14"/>', // hosting
+  '<circle cx="21" cy="21" r="14"/><path d="M31.500 31.500L42 42M14 25l5-5 4 3 6-7"/>', // SEO
+  '<path d="M7 11a4 4 0 014-4h26a4 4 0 014 4v19a4 4 0 01-4 4H20l-10 8v-8a4 4 0 01-3-4z"/><path d="M16 17h16M16 24h10"/>', // chat and forms
+  '<path d="M22 9H10a3 3 0 00-3 3v26a3 3 0 003 3h26a3 3 0 003-3V26"/><path d="M35 6l7 7-18 18-9 2 2-9z"/>', // editor
+  '<path d="M6 42h36M9 32l10-11 8 6 13-15M31 12h9v9"/>', // analytics
+];
 const c = build(page);
 const rel = related(page);
 const cl = clusters[page.cluster];
@@ -70,7 +79,7 @@ const ticker = ['Website design', 'Development', 'SEO', 'Ecommerce', 'M-Pesa', '
           {n === 0 ? (
             <>
               <span class="deco dc1" data-par="0.22" aria-hidden="true"><i></i></span>
-              <ul class="bento">{s.items.map((i) => <li><b aria-hidden="true"></b>{i}</li>)}</ul>
+              <ul class="bento feats">{s.items.map((i, k) => <li><svg viewBox="0 0 48 48" aria-hidden="true" set:html={featureIcons[k % featureIcons.length]} />{i}</li>)}</ul>
             </>
           ) : (
             <ul class="ticks">{s.items.map((i) => <li>{i}</li>)}</ul>
